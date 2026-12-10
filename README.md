@@ -1,49 +1,38 @@
-<div align="center">
-
 # Danilo Nikić
 
-Computer science student at the Faculty of Sciences, University of Novi Sad.
+CS student at the University of Novi Sad. I build ML systems from the ground up: custom CUDA kernels, models without frameworks, and ML compilers.
 
-I work on things I can take apart: a network written line by line, a driving agent with a reward I can point at, a camera path turned into a map. The same habit shows up in the small products: a first pull request with actual steps, or a counter someone can walk to.
+## Featured work
 
-## What I spend time on
+| Project | What it is | Result |
+|---|---|---|
+| [**GPT-2 from scratch**](https://github.com/damnilo/GPT-2-From-Scratch-Cpp) | A GPT-style language model in C++20 with no PyTorch or TensorFlow: byte-level BPE tokenizer, tensor library, transformer, AdamW. Custom CUDA kernels for the forward and backward pass, next to a cuBLAS path. | Generation on a Tesla T4: **2257.62 vs 1960.54 tokens/s** for the custom kernels vs cuBLAS (width 32, 3 layers) |
+| [**GTSRB traffic signs from scratch**](https://github.com/damnilo/GTSRB-Detection-from-Scratch-Cpp) | A CNN written in C++ (im2col + GEMM convolution, pybind11 bindings to Python). Custom CUDA kernels for the forward and backward pass. | **96.49 ± 0.41%** official test accuracy (5 seeds, 20 epochs); CUDA inference at **27,096 img/s** on a Tesla T4 |
+| [**Mini ML Compiler**](https://github.com/damnilo/Mini-ML-Compiler) | `torch.fx` → typed SSA graph → elementwise and row-reduction fusion → generated CUDA kernels compiled with NVRTC, for Transformer subgraphs such as bias + GELU + residual, LayerNorm and RMSNorm. | Interpreter and generated kernels are tested against PyTorch |
+| [**DQN driving agent**](https://github.com/damnilo/DQN-Driving-Agent) | Double Dueling DQN (1D-CNN lidar encoder, GRU over a 4-frame stack, prioritized replay) that learns lane following in MetaDrive. | 100% greedy success on straight maps and on three curve layouts; peak held-out success 80% on the full map mix |
 
-**Models without a framework.** A small GPT in C++ — tokenizer, tensors, transformer, training loop, checkpoints, sampling — and a CNN for the German traffic-sign benchmark, with convolution and backprop written by hand. Python handles data and the training script. pybind11 joins the two. Matrix products run as CPU loops, through cuBLAS, or through a hand-written CUDA kernel.
+## Currently working on
 
-The GPT checkpoint is deliberately small. It continues the opening of Shakespeare and keeps the shape of a scene. It does not write a new one.
-
-**Driving and road perception.** A Double Dueling DQN in PyTorch that learns lane following in MetaDrive, staged from straight roads to procedural maps. Separately, a monocular pipeline that places cars, people, and signs in 3D from dashcam video: detection, depth, and visual odometry, then fusion so the same object is not mapped twice.
-
-**Products with a next step.** Python and FastAPI, when a model or a guide has to answer someone. [FirstContrib](https://github.com/damnilo/Cursor-Hackathon) matches a beginner with a repository and turns it into a contribution plan. [NaŠalter](https://github.com/damnilo/AI4Society-Hackathon) takes a question about Serbian paperwork and returns the procedure, the documents, and the counter. Addresses come from a table, not from the model.
+- [**Mini-ML-Compiler**](https://github.com/damnilo/Mini-ML-Compiler): an ML compiler for Transformer subgraphs: fusion passes and CUDA code generation.
+- [**Swept**](https://github.com/damnilo/Swept): a small statically typed language with a hand-written compiler in C that translates to C.
 
 ## Skills
 
-[![C++, Python, Java, PyTorch, CMake, FastAPI, Docker, Linux, Git](https://skillicons.dev/icons?i=cpp,py,java,pytorch,cmake,fastapi,docker,linux,git&perline=3)](https://skillicons.dev)
+- **Languages:** C++, Python, Java, SQL, TypeScript
+- **ML and GPU:** CUDA, cuBLAS, OpenMP, PyTorch, NumPy, OpenCV, ONNX
+- **Build and tools:** CMake, pybind11, Docker, GitHub Actions, Git, FastAPI
 
-**Languages:** C++, Python, Java
+## More projects
 
-**Learning:** PyTorch, and networks written without it — convolutions, transformers, deep reinforcement learning
-
-**Around the model:** CMake, CUDA, pybind11, FastAPI, Docker
-
-## Selected work
-
-[**GPT-2 from scratch**](https://github.com/damnilo/GPT-2-From-Scratch-Cpp) — transformer, training, and sampling in C++, plus a CUDA matmul path.
-
-[**Traffic signs from scratch**](https://github.com/damnilo/GTSRB-Detection-from-Scratch-Cpp) — CNN for GTSRB, including backprop, exposed to Python with pybind11.
-
-[**DQN driving agent**](https://github.com/damnilo/DQN-Driving-Agent) — Double Dueling DQN that learns to hold a lane in MetaDrive.
-
-[**Road objects in 3D**](https://github.com/damnilo/3D-Object-Perception) — one dashcam to a map of cars, people, and signs.
-
-[**Symptom classifier**](https://github.com/damnilo/Deploying-Disease-Prediction-Model) — a small PyTorch net behind FastAPI, packed in Docker.
-
-[**FirstContrib**](https://github.com/damnilo/Cursor-Hackathon) — a first open-source contribution, with the steps written out.
-
-[**NaŠalter**](https://github.com/damnilo/AI4Society-Hackathon) — from a question in plain language to the right counter.
+- [**Road objects in 3D**](https://github.com/damnilo/3D-Object-Perception): one dashcam to a map of cars, people and signs, with detection, depth and visual odometry.
+- [**FirstContrib**](https://github.com/damnilo/Cursor-Hackathon) (hackathon, with a teammate): matches a beginner with a repository and turns it into a contribution plan.
+- [**NaŠalter**](https://github.com/damnilo/AI4Society-Hackathon) (hackathon): takes a question about Serbian paperwork and returns the procedure, the documents and the counter. Addresses come from a table, not from the model.
 
 ## What I want to go deeper on
 
-Larger models that I still understand because I wrote them. Kernels, not only the call into a library. Reinforcement learning where the reward matches the road. And tools that leave a person with one concrete next action.
+Kernels, not only the call into a library. Compilers that make ML code faster. Larger models that I still understand because I wrote them.
 
-</div>
+## Contact
+
+- Email: [nikicdanilo06@gmail.com](mailto:nikicdanilo06@gmail.com)
+- LinkedIn: [danilo-nikic-28688416b](https://www.linkedin.com/in/danilo-nikic-28688416b)
