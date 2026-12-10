@@ -35,4 +35,4 @@ Kernels, not only the call into a library. Compilers that make ML code faster. L
 ## Contact
 
 - Email: [nikicdanilo06@gmail.com](mailto:nikicdanilo06@gmail.com)
-- LinkedIn: [danilo-nikic-28688416b](https://www.linkedin.com/in/danilo-nikic-28688416b)
+- LinkedIn: [danilonikic](https://www.linkedin.com/in/danilonikic)
