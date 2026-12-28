@@ -11,6 +11,11 @@ CS student at the University of Novi Sad. I build ML systems from the ground up:
 | [**Mini ML Compiler**](https://github.com/damnilo/Mini-ML-Compiler) | `torch.fx` → typed SSA graph → elementwise and row-reduction fusion → generated CUDA kernels compiled with NVRTC, for Transformer subgraphs such as bias + GELU + residual, LayerNorm and RMSNorm. | Interpreter and generated kernels are tested against PyTorch |
 | [**DQN driving agent**](https://github.com/damnilo/DQN-Driving-Agent) | Double Dueling DQN (1D-CNN lidar encoder, GRU over a 4-frame stack, prioritized replay) that learns lane following in MetaDrive. | 100% greedy success on straight maps and on three curve layouts; peak held-out success 80% on the full map mix |
 
+## Open-source contributions
+
+- [**PyTorch PR #211278**](https://github.com/pytorch/pytorch/pull/211278) *(open, ready for maintainer review)*: return `NaN` with placeholder index `0` for floating-point `median`/`nanmedian` on an empty reduction dimension across CPU, CUDA, MPS, meta, autograd/forward-AD (including unbacked `SymInt`), and Inductor lowering.
+- [**llama.cpp PR #34699**](https://github.com/ggml-org/llama.cpp/pull/34699) *(open)*: add `BF16` support for the CUDA `CLAMP` operator, tested 12/12 on a Tesla T4.
+
 ## Currently working on
 
 - [**Mini-ML-Compiler**](https://github.com/damnilo/Mini-ML-Compiler): an ML compiler for Transformer subgraphs: fusion passes and CUDA code generation.
@@ -19,8 +24,8 @@ CS student at the University of Novi Sad. I build ML systems from the ground up:
 ## Skills
 
 - **Languages:** C++, Python, Java, SQL, TypeScript
-- **ML and GPU:** CUDA, cuBLAS, OpenMP, PyTorch, NumPy, OpenCV, ONNX
-- **Build and tools:** CMake, pybind11, Docker, GitHub Actions, Git, FastAPI
+- **ML and GPU:** CUDA, cuBLAS, NVRTC, OpenMP, PyTorch, NumPy, OpenCV, ONNX
+- **Build and tools:** CMake, pybind11, Docker, GitHub Actions, Git, FastAPI, AWS (Lambda, API Gateway, DynamoDB, Cognito, CloudWatch)
 
 ## More projects
 
