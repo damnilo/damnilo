@@ -2,6 +2,8 @@
 
 CS student at the University of Novi Sad. I build ML systems from the ground up: custom CUDA kernels, models without frameworks, and ML compilers.
 
+Final-year BSc student looking for Summer 2027 research and engineering internships in efficient ML, GPU computing, and ML compilers.
+
 ## Featured work
 
 | Project | What it is | Result |
